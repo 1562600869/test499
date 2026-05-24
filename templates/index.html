@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语口语练习工具</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎤 英语口语练习工具</h1>
+            <p class="subtitle">日常对话 · 跟读练习 · 自由学习</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="scenes">📚 场景库</button>
+            <button class="tab-btn" data-tab="practice">🎯 跟读练习</button>
+            <button class="tab-btn" data-tab="free">💬 自由对话</button>
+            <button class="tab-btn" data-tab="favorites">⭐ 我的收藏</button>
+            <button class="tab-btn" data-tab="records">📊 练习记录</button>
+        </nav>
+
+        <main class="content">
+            <section id="scenes" class="tab-content active">
+                <div class="scenes-grid" id="scenesGrid"></div>
+            </section>
+
+            <section id="practice" class="tab-content">
+                <div class="practice-container">
+                    <div class="scene-selector">
+                        <label for="practiceScene">选择场景：</label>
+                        <select id="practiceScene">
+                            <option value="">请先选择一个场景</option>
+                        </select>
+                    </div>
+                    
+                    <div id="practiceArea" class="practice-area hidden">
+                        <div class="sentence-nav">
+                            <button id="prevSentence" class="nav-btn">← 上一句</button>
+                            <span id="sentenceProgress" class="progress-text">1 / 10</span>
+                            <button id="nextSentence" class="nav-btn">下一句 →</button>
+                        </div>
+                        
+                        <div class="current-sentence">
+                            <div class="sentence-header">
+                                <span class="sentence-label">英文原句</span>
+                                <button id="speakBtn" class="icon-btn" title="朗读">🔊</button>
+                                <button id="favBtn" class="icon-btn" title="收藏">⭐</button>
+                            </div>
+                            <p id="originalText" class="original-text"></p>
+                            <p id="zhText" class="zh-text"></p>
+                        </div>
+
+                        <div id="diffDisplay" class="diff-display hidden">
+                            <div class="diff-section">
+                                <div class="diff-label-header">原句：</div>
+                                <div class="highlighted-text" id="originalHighlighted"></div>
+                            </div>
+                            <div class="diff-section">
+                                <div class="diff-label-header">你说的：</div>
+                                <div class="highlighted-text" id="userHighlighted"></div>
+                            </div>
+                        </div>
+
+                        <div class="speech-controls">
+                            <button id="startBtn" class="btn-primary">🎤 开始跟读</button>
+                            <button id="stopBtn" class="btn-secondary hidden">⏹ 停止</button>
+                            <div id="listeningIndicator" class="listening-indicator hidden">
+                                <span class="pulse"></span>
+                                正在听...
+                            </div>
+                        </div>
+
+                        <div id="recognizedContainer" class="recognized-container hidden">
+                            <div class="recognized-header">
+                                <span>匹配结果：</span>
+                                <span id="matchScore" class="match-score"></span>
+                            </div>
+                            <p id="recognizedText" class="recognized-text"></p>
+                            
+                            <div class="save-controls">
+                                <button id="saveRecordBtn" class="btn-primary" disabled>✓ 完成本句</button>
+                            </div>
+                        </div>
+
+                        <div id="browserWarning" class="warning hidden">
+                            ⚠ 你的浏览器不支持语音识别功能，请使用 Chrome 或 Edge 浏览器。
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="free" class="tab-content">
+                <div class="free-chat-container">
+                    <div class="search-box">
+                        <input type="text" id="freeSearchInput" placeholder="输入你想聊的话题，如：我想在餐厅点餐...">
+                        <button id="freeSearchBtn" class="btn-primary">搜索表达</button>
+                    </div>
+                    <div id="freeResults" class="free-results"></div>
+                </div>
+            </section>
+
+            <section id="favorites" class="tab-content">
+                <div class="favorites-container">
+                    <div class="section-header">
+                        <h2>⭐ 我的词句本</h2>
+                        <span id="favoritesCount" class="count-badge">0 条</span>
+                    </div>
+                    <div id="favoritesList" class="favorites-list"></div>
+                </div>
+            </section>
+
+            <section id="records" class="tab-content">
+                <div class="records-container">
+                    <div class="section-header">
+                        <h2>📊 练习记录</h2>
+                        <button id="clearRecordsBtn" class="btn-danger">清空记录</button>
+                    </div>
+                    <div id="recordsList" class="records-list"></div>
+                </div>
+            </section>
+        </main>
+
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <div id="sceneModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalSceneTitle"></h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>💬 标准对话</h3>
+                    <div id="modalDialogues"></div>
+                </div>
+                <div class="modal-section">
+                    <h3>✨ 常用表达</h3>
+                    <div id="modalExpressions"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="startPracticeBtn" class="btn-primary">开始练习此场景</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
